@@ -1,3 +1,17 @@
 name;datei;landesrecht
+Baden-Württemberg;jagdzeiten_baden_wuerttemberg.csv;DVO JWMG=Durchführungsverordnung zum Jagd- und Wildtiermanagementgesetz|JWMG=Jagd- und Wildtiermanagementgesetz (Baden-Württemberg)|WildTManagGUV BW=Verordnung zur Unterstellung einer wild lebenden Säugetierart unter das JWMG (Wolf)
+Bayern;jagdzeiten_bayern.csv;AVBayJG=Verordnung zur Ausführung des Bayerischen Jagdgesetzes
+Berlin;jagdzeiten_berlin.csv;JagdA/ZV BE=Verordnung über jagdbare Tierarten und Jagdzeiten (Berlin)
+Brandenburg;jagdzeiten_brandenburg.csv;BbgJagdDV=Verordnung zur Durchführung des Jagdgesetzes für das Land Brandenburg
+Bremen;jagdzeiten_bremen.csv;JagdzeitVO HB=Jagdzeitenverordnung (Bremen)
 Hamburg;jagdzeiten_hamburg.csv;JagdRglV HH=Verordnung über jagdrechtliche Regelungen (Hamburg)|HmbJagdG=Hamburgisches Jagdgesetz
+Hessen;jagdzeiten_hessen.csv;HJagdV=Hessische Jagdverordnung|HJagdG=Hessisches Jagdgesetz
+Mecklenburg-Vorpommern;jagdzeiten_mecklenburg_vorpommern.csv;JagdZVO M-V=Jagdzeitenverordnung (Mecklenburg-Vorpommern)|LJagdG M-V=Landesjagdgesetz (Mecklenburg-Vorpommern)
 Niedersachsen;jagdzeiten_niedersachsen.csv;DVO-NJagdG=Verordnung zur Durchführung des Niedersächsischen Jagdgesetzes
+Nordrhein-Westfalen;jagdzeiten_nordrhein_westfalen.csv;LJZeitVO NRW=Landesjagdzeitenverordnung (Nordrhein-Westfalen)
+Rheinland-Pfalz;jagdzeiten_rheinland_pfalz.csv;LJVO RLP=Landesjagdverordnung (Rheinland-Pfalz)|LJG RLP=Landesjagdgesetz (Rheinland-Pfalz)
+Saarland;jagdzeiten_saarland.csv;DV-SJG=Verordnung zur Durchführung des Saarländischen Jagdgesetzes
+Sachsen;jagdzeiten_sachsen.csv;SächsJagdVO=Sächsische Jagdverordnung
+Sachsen-Anhalt;jagdzeiten_sachsen_anhalt.csv;LJagdG-DVO LSA=Verordnung zur Durchführung des Landesjagdgesetzes für Sachsen-Anhalt|LJagdG LSA=Landesjagdgesetz für Sachsen-Anhalt|VO LVwA=Verordnung des Landesverwaltungsamts Sachsen-Anhalt
+Schleswig-Holstein;jagdzeiten_schleswig_holstein.csv;JagdZV SH=Landesverordnung über jagdbare Tierarten und über die Jagdzeiten (Schleswig-Holstein)|LJagdG SH=Landesjagdgesetz (Schleswig-Holstein)
+Thüringen;jagdzeiten_thueringen.csv;ThürJZVO=Thüringer Jagdzeitenverordnung|ThürVSRVO=Thüringer Verordnung über die Verkürzung der Schonzeit für Rehböcke und Schmalrehe|ThürASBVO=Thüringer Verordnung zur Aufhebung der Schonzeit für Bachen|ThJG=Thüringer Jagdgesetz
