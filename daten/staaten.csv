@@ -1,0 +1,4 @@
+kuerzel;name;liste;region;regionen;bundesrecht;gratis;preis;behoerde
+DE;Deutschland;bundeslaender.csv;Bundesland;Bundesländer;BJagdG=Bundesjagdgesetz|JagdzeitV=Verordnung über die Jagdzeiten (Bund);Schwarzwild|Rehwild|Fuchs|Stockente;4,99 €;Unteren Jagdbehörde
+AT;Österreich;bundeslaender_at.csv;Bundesland;Bundesländer;;Schwarzwild|Rehwild|Fuchs|Stockente;4,99 €;Bezirksverwaltungsbehörde
+CH;Schweiz;kantone_ch.csv;Kanton;Kantone;JSG=Bundesgesetz über die Jagd und den Schutz wildlebender Säugetiere und Vögel (Jagdgesetz)|JSV=Verordnung über die Jagd und den Schutz wildlebender Säugetiere und Vögel (Jagdverordnung);Wildschwein|Reh|Fuchs|Stockente;CHF 5.00;kantonalen Jagdverwaltung

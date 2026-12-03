@@ -12,5 +12,27 @@
   ohne App-Update dazu: geprüfte CSV nach `daten/` legen, eine Zeile hier ergänzen
   (`name;datei;landesrecht`, Landesrecht als `Kürzel=Name|Kürzel=Name`), mergen.
 
+- `daten/staaten.csv`: Staaten, die die App bedienen kann (DE, AT, CH), je mit eigener Regionsliste
+  (`liste`), Begriff (`region`/`regionen`: Bundesland/Kanton), Bundesrecht (`Kürzel=Name|…`),
+  Gratis-Wildarten (`A|B|C`, so benannt wie in den Daten des Staats), Ersatzpreis und zuständiger
+  Behörde für den Haftungshinweis. Ein Staat erscheint in der App erst, wenn seine Liste eine
+  Region enthält.
+- `daten/bundeslaender_at.csv` (Österreich) und `daten/kantone_ch.csv` (Schweiz): noch leer.
+  Eine Region kommt dazu wie bei Deutschland: geprüfte CSV nach `daten/` legen (Dateiname mit
+  Staatskürzel, z. B. `jagdzeiten_at_tirol.csv`, `jagdzeiten_ch_graubuenden.csv`), eine Zeile in
+  die Liste des Staats, mergen. Regionsnamen müssen über alle Staaten eindeutig sein.
+
+Österreich und Schweiz, Hinweise für die Erfassung:
+
+- Spalte `rechtsgrundlage` ist Freitext: in der Schweiz „Art. 5 Abs. 1 lit. d JSG“, in Österreich
+  z. B. „§ 1 Tiroler Jagdverordnung“.
+- Schweiz: Das JSG nennt Schonzeiten, in `zeitraeume` stehen wie überall die Jagdzeiten
+  (Gegenstück). Kantone können Schonzeiten verlängern und legen die Jagd oft jährlich fest
+  (Jagdbetriebsvorschriften): `stand_recht` dann aufs Jagdjahr setzen und jährlich prüfen.
+  Steinbock und Wolf nur als `sonderregel` (Regulierung mit Zustimmung des Bundes).
+- Österreich: Jagdrecht ist Landessache (9 Gesetze). Jagdjahr in Bgld, Ktn, NÖ, Sbg, Wien =
+  Kalenderjahr, sonst 1. April bis 31. März. Schalenwild (außer Schwarzwild) nur im Rahmen des
+  Abschussplans: als `hinweis` vermerken.
+
 Änderungen werden erst nach fachlicher Prüfung eingespielt. Alle Angaben ohne Gewähr; maßgeblich ist
 der jeweils geltende Verordnungstext.
