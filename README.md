@@ -15,7 +15,7 @@
   ohne App-Update dazu: geprüfte CSV nach `daten/` legen, eine Zeile hier ergänzen
   (`name;datei;landesrecht;bundesrecht_gilt_nicht`, Landesrecht als `Kürzel=Name|Kürzel=Name`), mergen.
   `bundesrecht_gilt_nicht` nennt Kürzel aus `staaten.csv`, die in dem Land nicht gelten und auf der
-  Quellen-Seite ausgeblendet werden (z. B. `JagdzeitV` in Bayern und NRW, `BJagdG|JagdzeitV` in BW).
+  Quellen-Seite ausgeblendet werden (z. B. `JagdzeitV` in Bayern, BW und NRW).
   Ältere App-Versionen ignorieren die Spalte.
 
 - `daten/staaten.csv`: Staaten, die die App bedienen kann (DE, AT, CH), je mit eigener Regionsliste

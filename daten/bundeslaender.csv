@@ -1,5 +1,5 @@
 name;datei;landesrecht;bundesrecht_gilt_nicht
-Baden-Württemberg;jagdzeiten_baden_wuerttemberg.csv;JWMG=Jagd- und Wildtiermanagementgesetz (Baden-Württemberg)|DVO JWMG=Durchführungsverordnung zum Jagd- und Wildtiermanagementgesetz|WildTManagGUV BW=Verordnung zur Unterstellung einer wild lebenden Säugetierart unter das JWMG (Wolf);BJagdG|JagdzeitV
+Baden-Württemberg;jagdzeiten_baden_wuerttemberg.csv;JWMG=Jagd- und Wildtiermanagementgesetz (Baden-Württemberg)|DVO JWMG=Durchführungsverordnung zum Jagd- und Wildtiermanagementgesetz|WildTManagGUV BW=Verordnung zur Unterstellung einer wild lebenden Säugetierart unter das JWMG (Wolf);JagdzeitV
 Bayern;jagdzeiten_bayern.csv;BayJG=Bayerisches Jagdgesetz|AVBayJG=Verordnung zur Ausführung des Bayerischen Jagdgesetzes;JagdzeitV
 Berlin;jagdzeiten_berlin.csv;JagdA/ZV BE=Verordnung über jagdbare Tierarten und Jagdzeiten (Berlin);
 Brandenburg;jagdzeiten_brandenburg.csv;BbgJagdDV=Verordnung zur Durchführung des Jagdgesetzes für das Land Brandenburg;
