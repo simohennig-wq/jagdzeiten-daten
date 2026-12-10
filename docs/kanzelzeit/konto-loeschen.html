@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanzelzeit – Konto löschen</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --wald:#1E3A2A; --orange:#E8892B; --papier:#F3F0E8; --rot:#B3261E; --grau:#6B6B6B; --linie:#D9D4C7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--papier); color:#222; }
+  header { background:var(--wald); color:#fff; padding:20px 16px; }
+  header h1 { margin:0; font-size:22px; font-weight:800; }
+  header p { margin:4px 0 0; opacity:.85; font-size:14px; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h2 { color:var(--wald); font-size:18px; margin:28px 0 8px; }
+  .karte { background:#fff; border:1px solid var(--linie); border-radius:12px; padding:16px; margin:12px 0; }
+  ol, ul { padding-left:22px; }
+  label { display:block; font-weight:600; font-size:14px; color:var(--wald); margin:12px 0 4px; }
+  input[type=email], input[type=password] { width:100%; padding:12px; border:1px solid var(--linie); border-radius:8px; font-size:16px; }
+  .check { display:flex; gap:8px; align-items:flex-start; margin-top:14px; font-size:14px; }
+  .check input { margin-top:4px; }
+  button { width:100%; margin-top:16px; padding:14px; border:0; border-radius:10px; background:var(--rot); color:#fff; font-size:16px; font-weight:800; cursor:pointer; }
+  button:disabled { opacity:.4; cursor:default; }
+  .meldung { margin-top:14px; padding:12px; border-radius:8px; display:none; }
+  .meldung.fehler { display:block; background:#FBE9E7; color:var(--rot); }
+  .meldung.ok { display:block; background:#E8F5E9; color:#1B5E20; }
+  .klein { font-size:13px; color:var(--grau); }
+  footer { max-width:640px; margin:24px auto; padding:0 16px 32px; font-size:13px; color:var(--grau); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kanzelzeit – Konto löschen</h1>
+  <p>Herausgeber: Keiler Labs</p>
+</header>
+<main>
+  <p>Hier kannst du dein Kanzelzeit-Konto und die zugehörigen Daten in der Cloud löschen, auch ohne die App. In der App geht es über <strong>Revier teilen · Konto → Konto löschen</strong>.</p>
+
+  <h2>Was gelöscht wird</h2>
+  <ul>
+    <li>dein Zugang (E-Mail-Adresse und Passwort),</li>
+    <li>deine Mitgliedschaften in Revieren und von dir erstellte Einladungscodes,</li>
+    <li>Reviere, in denen du das einzige Mitglied bist, mit allen Einrichtungen, Prüfungen und Fotos.</li>
+  </ul>
+  <h2>Was erhalten bleibt</h2>
+  <ul>
+    <li>In Revieren mit weiteren Mitgliedern bleiben die abgeschlossenen Prüfprotokolle für die anderen Mitglieder erhalten, auch wenn du sie geprüft hast. Sie dienen dort als Nachweis der Kontrolle von Jagdeinrichtungen (Unfallverhütungsvorschrift VSG 4.4). Darin steht der Name, den du als Prüfer angegeben hast.</li>
+    <li>Daten auf deinem Handy bleiben, bis du sie in der App löschst (<strong>Alle Daten auf diesem Gerät löschen</strong>) oder die App deinstallierst.</li>
+  </ul>
+  <p class="klein">Die Löschung geschieht sofort und kann nicht rückgängig gemacht werden. Sicherungskopien des Cloud-Anbieters (Supabase, Rechenzentrum Frankfurt) werden turnusmäßig überschrieben.</p>
+
+  <h2>Konto jetzt löschen</h2>
+  <form class="karte" id="form" autocomplete="on">
+    <label for="email">E-Mail-Adresse deines Kontos</label>
+    <input id="email" type="email" required autocomplete="email">
+    <label for="pw">Passwort</label>
+    <input id="pw" type="password" required autocomplete="current-password">
+    <div class="check"><input id="ok" type="checkbox"><label for="ok" style="margin:0;font-weight:400;color:#222">Ich habe verstanden, dass mein Konto endgültig gelöscht wird.</label></div>
+    <button id="los" type="submit" disabled>Konto endgültig löschen</button>
+    <div id="meldung" class="meldung" role="status"></div>
+  </form>
+
+  <div id="kontakt" class="karte" hidden>
+    <strong>Passwort vergessen oder kein Zugriff mehr?</strong>
+    <p style="margin:6px 0 0">Schreib uns von der E-Mail-Adresse deines Kontos an <a id="kontaktLink"></a> mit dem Betreff „Konto löschen“. Wir löschen dein Konto innerhalb von 30 Tagen und bestätigen es dir.</p>
+  </div>
+</main>
+<footer>Kanzelzeit · Keiler Labs · <a href="datenschutz.html">Datenschutzerklärung</a> · <a href="impressum.html">Impressum</a></footer>
+
+<script type="module">
+  // Öffentliche Projektdaten (wie in der App). Der Schutz liegt in den Datenbank-Regeln:
+  // jeder kann nur sein eigenes Konto löschen, nachdem er sich angemeldet hat.
+  const SUPABASE_URL = 'https://srbdccfyffeydityotjs.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_iYCROugI3VP8_lsWEg5g7Q_ARhwTlyN';
+  // Kontaktadresse für Löschanfragen ohne Zugang. Wird von fuellen.mjs aus angaben.json eingesetzt.
+  const KONTAKT_EMAIL = 'info@keiler-group.de';
+
+  if (KONTAKT_EMAIL) {
+    const a = document.getElementById('kontaktLink');
+    a.href = `mailto:${KONTAKT_EMAIL}?subject=Konto%20l%C3%B6schen`;
+    a.textContent = KONTAKT_EMAIL;
+    document.getElementById('kontakt').hidden = false;
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const meldung = (text, art) => { const m = $('meldung'); m.textContent = text; m.className = `meldung ${art}`; };
+  $('ok').addEventListener('change', () => { $('los').disabled = !$('ok').checked; });
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('los').disabled = true;
+    meldung('Lösche …', 'ok');
+    try {
+      const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+      const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+      const { data: anm, error: e1 } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pw').value });
+      if (e1) throw new Error(e1.message === 'Invalid login credentials' ? 'E-Mail oder Passwort falsch.' : e1.message);
+      const uid = anm.user.id;
+
+      // Fotos können nur über die Speicher-Schnittstelle gelöscht werden: zuerst die Fotos
+      // der Reviere, in denen man allein ist, dann das Konto (wie in der App).
+      const { data: eigene, error: e2 } = await sb.from('mitglieder').select('revier_id').eq('user_id', uid);
+      if (e2) throw new Error(e2.message);
+      for (const { revier_id } of eigene ?? []) {
+        const { data: allein, error: e3 } = await sb.rpc('ist_einziges_mitglied', { r: revier_id });
+        if (e3) throw new Error(e3.message);
+        if (!allein) continue;
+        const bucket = sb.storage.from('fotos');
+        for (;;) {
+          const { data: liste, error: e4 } = await bucket.list(revier_id, { limit: 100 });
+          if (e4) throw new Error(`Fotos: ${e4.message}`);
+          if (!liste?.length) break;
+          const { data: weg, error: e5 } = await bucket.remove(liste.map((o) => `${revier_id}/${o.name}`));
+          if (e5) throw new Error(`Fotos: ${e5.message}`);
+          if (!weg?.length) throw new Error('Fotos konnten nicht gelöscht werden.');
+        }
+      }
+      const { error: e6 } = await sb.rpc('konto_loeschen');
+      if (e6) throw new Error(e6.message);
+      await sb.auth.signOut({ scope: 'local' });
+      $('form').reset();
+      meldung('Dein Konto und deine Cloud-Daten wurden gelöscht.', 'ok');
+    } catch (err) {
+      meldung(`Hat nicht geklappt: ${err instanceof Error ? err.message : err}`, 'fehler');
+      $('los').disabled = !$('ok').checked;
+    }
+  });
+</script>
+</body>
+</html>
